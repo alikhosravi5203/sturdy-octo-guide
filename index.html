@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="علی خسروی — توسعه‌دهنده بک‌اند | Python | Flask | AI" />
+  <title>علی خسروی | توسعه‌دهنده بک‌اند</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Vazirmatn:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!-- ║              LOADER                  ║ -->
+<!-- ╚══════════════════════════════════════╝ -->
+<div id="loader">
+  <div class="loader-grid"></div>
+  <div class="scan-line"></div>
+
+  <div class="loader-content">
+    <div class="loader-logo">
+      <span class="logo-a">A</span><span class="logo-k">K</span>
+    </div>
+
+    <div class="loader-bar-wrap">
+      <div class="loader-bar">
+        <div class="loader-fill" id="loaderFill"></div>
+      </div>
+      <span class="loader-pct" id="loaderPct">0%</span>
+    </div>
+
+    <div class="loader-text" id="loaderMsg">INITIALIZING SYSTEM...</div>
+
+    <div class="typewriter-wrap" id="twWrap" style="display:none;">
+      <div class="tw-name"  id="twName"></div>
+      <div class="tw-title" id="twTitle"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!-- ║              CURSOR                  ║ -->
+<!-- ╚══════════════════════════════════════╝ -->
+<div class="cursor"       id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!-- ║              HEADER                  ║ -->
+<!-- ╚══════════════════════════════════════╝ -->
+<header id="header">
+  <div class="header-inner">
+
+    <a href="#home" class="logo">
+      <span class="logo-a">A</span><span class="logo-k">K</span>
+      <span class="logo-dot"></span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#home"     class="nav-link active">خانه</a>
+      <a href="#about"    class="nav-link">درباره من</a>
+      <a href="#skills"   class="nav-link">مهارت‌ها</a>
+      <a href="#projects" class="nav-link">نمونه‌کارها</a>
+      <a href="#services" class="nav-link">خدمات</a>
+      <a href="#contact"  class="nav-link">تماس</a>
+    </nav>
+
+    <button class="burger" id="burger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+
+  </div>
+</header>
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!-- ║               HERO                   ║ -->
+<!-- ╚══════════════════════════════════════╝ -->
+<section id="home" class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-grid-overlay"></div>
+
+  <div class="hero-content">
+
+    <div class="hero-badge reveal">// Backend Developer_</div>
+
+    <h1 class="hero-name reveal">
+      <span class="name-first">علی&nbsp;</span><span class="name-last glow-text">خسروی</span>
+    </h1>
+
+    <p class="hero-subtitle reveal">
+      <span id="typedHero"></span><span class="cursor-blink">|</span>
+    </p>
+
+    <p class="hero-desc reveal">
+      سازنده راه‌حل‌های هوشمند با Python &amp; Flask — از ایده تا محصول نهایی
+    </p>
+
+    <div class="hero-btns reveal">
+      <a href="#projects" class="btn btn-primary">
+        <span class="btn-icon">◈</span> مشاهده نمونه‌کارها
+      </a>
+      <a href="#contact" class="btn btn-secondary">
+        <span class="btn-icon">◇</span> تماس با من
+      </a>
+    </div>
+
+    <div class="hero-stats reveal">
+      <div class="hs">
+        <span class="hs-num" data-target="20">۰</span>
+        <span class="hs-lbl">پروژه</span>
+      </div>
+      <div class="hs-div"></div>
+      <div class="hs">
+        <span class="hs-num" data-target="12">۰</span>
+        <span class="hs-lbl">مهارت</span>
+      </div>
+      <div class="hs-div"></div>
+      <div class="hs">
+        <span class="hs-num" data-target="1200">۰</span>
+        <span class="hs-lbl">ساعت یادگیری</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="hero-scroll-hint">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    <span>اسکرول کنید</span>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!-- ║             ABOUT                    ║ -->
+<!-- ╚══════════════════════════════════════╝ -->
+<section id="about" class="section about">
+  <div class="container">
+
+    <div class="section-label reveal">// about_me.py</div>
+    <h2 class="section-title reveal">درباره <span class="neon-text">من</span></h2>
+
+    <div class="about-grid">
+
+      <!-- Visual side -->
+      <div class="about-visual">
+
+        <div class="avatar-frame reveal">
+          <div class="avatar-bg"></div>
+          <div class="avatar-initials">AK</div>
+          <div class="avatar-ring r1"></div>
+          <div class="avatar-ring r2"></div>
+          <div class="avatar-ring r3"></div>
+        </div>
+
+        <div class="about-code-block reveal" style="--delay:.1s">
+          <div class="code-header">
+            <span class="cd cd1"></span>
+            <span class="cd cd2"></span>
+            <span class="cd cd3"></span>
+            <span class="code-fname">ali_khosravi.py</span>
+          </div>
+<pre class="code-body"><span class="c-kw">class</span> <span class="c-cls">AliKhosravi</span><span class="c-op">(</span><span class="c-cls">Developer</span><span class="c-op">):</span>
+  <span class="c-kw">def</span> <span class="c-fn">__init__</span><span class="c-op">(</span>self<span class="c-op">):</span>
+    self<span class="c-op">.</span>name    <span class="c-op">=</span> <span class="c-str">"علی خسروی"</span>
+    self<span class="c-op">.</span>role    <span class="c-op">=</span> <span class="c-str">"Backend Developer"</span>
+    self<span class="c-op">.</span>stack   <span class="c-op">=</span> <span class="c-op">[</span><span class="c-str">"Python"</span><span class="c-op">,</span> <span class="c-str">"Flask"</span><span class="c-op">]</span>
+    self<span class="c-op">.</span>passion <span class="c-op">=</span> <span class="c-op">[</span>
+      <span class="c-str">"AI"</span><span class="c-op">,</span>
+      <span class="c-str">"CyberSecurity"</span><span class="c-op">,</span>
+      <span class="c-str">"WebDev"</span>
+    <span class="c-op">]</span>
+    self<span class="c-op">.</span>status <span class="c-op">=</span> <span class="c-str">"open_to_work"</span> <span class="c-op">✓</span></pre>
+        </div>
+
+      </div>
+
+      <!-- Text side -->
+      <div class="about-text">
+
+        <p class="about-intro reveal">
+          من <strong class="neon-text">علی خسروی</strong> هستم، توسعه‌دهنده بک‌اند و علاقه‌مند به برنامه‌نویسی، امنیت سایبری، هوش مصنوعی و توسعه وب.
+        </p>
+
+        <p class="about-body reveal" style="--delay:.07s">
+          تمرکز اصلی من روی توسعه پروژه‌های کاربردی با <span class="neon-text">Python</span> و <span class="neon-purple">Flask</span> است. همواره در تلاشم تا راه‌حل‌های هوشمند، بهینه و مقیاس‌پذیر برای مسائل دنیای واقعی بسازم و تجربه کاربری عالی ارائه دهم.
+        </p>
+
+        <div class="about-tags reveal" style="--delay:.12s">
+          <span class="tag">🐍 Python</span>
+          <span class="tag">🔥 Flask</span>
+          <span class="tag">🤖 هوش مصنوعی</span>
+          <span class="tag">🔐 Cyber Security</span>
+          <span class="tag">🎨 UI Design</span>
+          <span class="tag">📊 SQLite</span>
+        </div>
+
+        <div class="about-infos reveal" style="--delay:.17s">
+          <div class="ai">
+            <span class="ai-label">موقعیت</span>
+            <span class="ai-val neon-text">ایران 🇮🇷</span>
+          </div>
+          <div class="ai">
+            <span class="ai-label">تخصص</span>
+            <span class="ai-val neon-purple">Backend Development</span>
+          </div>
+          <div class="ai">
+            <span class="ai-label">وضعیت</span>
+            <span class="ai-val available">● آماده همکاری</span>
+          </div>
+          <div class="ai">
+            <span class="ai-label">GitHub</span>
+            <span class="ai-val" style="color:#e8f4ff">github.com/alikhosravi</span>
+          </div>
+        </div>
+
+        <a href="#contact" class="btn btn-primary reveal" style="--delay:.22s">
+          <span class="btn-icon">◈</span> بیایید همکاری کنیم
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!-- ║             SKILLS                   ║ -->
+<!-- ╚══════════════════════════════════════╝ -->
+<section id="skills" class="section skills">
+  <div class="container">
+
+    <div class="section-label reveal">// skills.json</div>
+    <h2 class="section-title reveal">مهارت‌های <span class="neon-purple">فنی</span></h2>
+
+    <div class="skills-grid">
+
+      <div class="skill-card reveal" style="--delay:.04s">
+        <div class="sk-icon">🐍</div>
+        <div class="sk-name">Python</div>
+        <div class="sk-bar-wrap">
+          <div class="sk-bar" data-pct="92"><div class="sk-fill"></div></div>
+          <span class="sk-pct">92%</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal" style="--delay:.08s">
+        <div class="sk-icon">🔥</div>
+        <div class="sk-name">Flask</div>
+        <div class="sk-bar-wrap">
+          <div class="sk-bar" data-pct="88"><div class="sk-fill"></div></div>
+          <span class="sk-pct">88%</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal" style="--delay:.12s">
+        <div class="sk-icon">🌐</div>
+        <div class="sk-name">HTML5</div>
+        <div class="sk-bar-wrap">
+          <div class="sk-bar" data-pct="85"><div class="sk-fill"></div></div>
+          <span class="sk-pct">85%</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal" style="--delay:.16s">
+        <div class="sk-icon">🎨</div>
+        <div class="sk-name">CSS3</div>
+        <div class="sk-bar-wrap">
+          <div class="sk-bar" data-pct="80"><div class="sk-fill"></div></div>
+          <span class="sk-pct">80%</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal" style="--delay:.20s">
+        <div class="sk-icon">⚡</div>
+        <div class="sk-name">JavaScript</div>
+        <div class="sk-bar-wrap">
+          <div class="sk-bar" data-pct="75"><div class="sk-fill"></div></div>
+          <span class="sk-pct">75%</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal" style="--delay:.24s">
+        <div class="sk-icon">🗄️</div>
+        <div class="sk-name">SQLite</div>
+        <div class="sk-bar-wrap">
+          <div class="sk-bar" data-pct="82"><div class="sk-fill"></div></div>
+          <span class="sk-pct">82%</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal" style="--delay:.28s">
+        <div class="sk-icon">🌿</div>
+        <div class="sk-name">Git</div>
+        <div class="sk-bar-wrap">
+          <div class="sk-bar" data-pct="78"><div class="sk-fill"></div></div>
+          <span class="sk-pct">78%</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal" style="--delay:.32s">
+        <div class="sk-icon">🐙</div>
+        <div class="sk-name">GitHub</div>
+        <div class="sk-bar-wrap">
+          <div class="sk-bar" data-pct="80"><div class="sk-fill"></div></div>
+          <span class="sk-pct">80%</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal" style="--delay:.36s">
+        <div class="sk-icon">🤖</div>
+        <div class="sk-name">هوش مصنوعی (AI)</div>
+        <div class="sk-bar-wrap">
+          <div class="sk-bar" data-pct="70"><div class="sk-fill"></div></div>
+          <span class="sk-pct">70%</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal" style="--delay:.40s">
+        <div class="sk-icon">🔐</div>
+        <div class="sk-name">امنیت سایبری</div>
+        <div class="sk-bar-wrap">
+          <div class="sk-bar" data-pct="72"><div class="sk-fill"></div></div>
+          <span class="sk-pct">72%</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal" style="--delay:.44s">
+        <div class="sk-icon">✏️</div>
+        <div class="sk-name">طراحی گرافیک</div>
+        <div class="sk-bar-wrap">
+          <div class="sk-bar" data-pct="65"><div class="sk-fill"></div></div>
+          <span class="sk-pct">65%</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal" style="--delay:.48s">
+        <div class="sk-icon">⚙️</div>
+        <div class="sk-name">توسعه بک‌اند</div>
+        <div class="sk-bar-wrap">
+          <div class="sk-bar" data-pct="90"><div class="sk-fill"></div></div>
+          <span class="sk-pct">90%</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!-- ║              STATS                   ║ -->
+<!-- ╚══════════════════════════════════════╝ -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+
+      <div class="stat-item reveal">
+        <div class="stat-num">
+          <span class="counter" data-target="20">0</span>+
+        </div>
+        <div class="stat-lbl">پروژه کامل‌شده</div>
+      </div>
+
+      <div class="stat-item reveal" style="--delay:.1s">
+        <div class="stat-num">
+          <span class="counter" data-target="12">0</span>+
+        </div>
+        <div class="stat-lbl">مهارت فنی</div>
+      </div>
+
+      <div class="stat-item reveal" style="--delay:.2s">
+        <div class="stat-num">
+          <span class="counter" data-target="1200">0</span>+
+        </div>
+        <div class="stat-lbl">ساعت یادگیری</div>
+      </div>
+
+      <div class="stat-item reveal" style="--delay:.3s">
+        <div class="stat-num">
+          <span class="counter" data-target="100">0</span>%
+        </div>
+        <div class="stat-lbl">رضایت مشتری</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!-- ║            PROJECTS                  ║ -->
+<!-- ╚══════════════════════════════════════╝ -->
+<section id="projects" class="section projects">
+  <div class="container">
+
+    <div class="section-label reveal">// projects[ ]</div>
+    <h2 class="section-title reveal">نمونه <span class="neon-text">کارها</span></h2>
+
+    <div class="projects-grid">
+
+      <!-- Project 1: AI Content Generator -->
+      <div class="project-card reveal" style="--delay:.05s">
+        <div class="pc-image pc-img1">
+          <svg width="100%" height="100%" viewBox="0 0 400 190" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+            <defs>
+              <radialGradient id="g1" cx="50%" cy="50%" r="60%">
+                <stop offset="0%" stop-color="#00d4ff" stop-opacity=".18"/>
+                <stop offset="100%" stop-color="#0a0f30" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="190" fill="url(#g1)"/>
+            <!-- Brain circuit art -->
+            <circle cx="200" cy="95" r="45" fill="none" stroke="#00d4ff" stroke-width="1" stroke-opacity=".3"/>
+            <circle cx="200" cy="95" r="30" fill="none" stroke="#bf00ff" stroke-width="1" stroke-opacity=".3"/>
+            <circle cx="200" cy="95" r="15" fill="rgba(0,212,255,.1)" stroke="#00ffea" stroke-width="1.5" stroke-opacity=".6"/>
+            <text x="200" y="103" text-anchor="middle" font-size="18" fill="#00d4ff" opacity=".9">🤖</text>
+            <!-- Orbiting dots -->
+            <circle cx="200" cy="50" r="3" fill="#00d4ff" opacity=".7"/>
+            <circle cx="245" cy="95" r="3" fill="#bf00ff" opacity=".7"/>
+            <circle cx="200" cy="140" r="3" fill="#00ffea" opacity=".7"/>
+            <circle cx="155" cy="95" r="3" fill="#00d4ff" opacity=".7"/>
+            <!-- Lines -->
+            <line x1="120" y1="30"  x2="160" y2="70"  stroke="#00d4ff" stroke-width=".5" stroke-opacity=".25"/>
+            <line x1="280" y1="30"  x2="240" y2="70"  stroke="#bf00ff" stroke-width=".5" stroke-opacity=".25"/>
+            <line x1="120" y1="160" x2="160" y2="120" stroke="#00d4ff" stroke-width=".5" stroke-opacity=".25"/>
+            <line x1="280" y1="160" x2="240" y2="120" stroke="#bf00ff" stroke-width=".5" stroke-opacity=".25"/>
+            <!-- Hex nodes -->
+            <text x="100" y="30" font-size="10" fill="#00d4ff" opacity=".4" font-family="monospace">AI</text>
+            <text x="285" y="30" font-size="10" fill="#bf00ff" opacity=".4" font-family="monospace">NLP</text>
+            <text x="85"  y="170" font-size="10" fill="#00d4ff" opacity=".4" font-family="monospace">GPT</text>
+            <text x="278" y="170" font-size="10" fill="#bf00ff" opacity=".4" font-family="monospace">API</text>
+          </svg>
+          <div class="pc-overlay">
+            <a href="#" class="pc-btn">مشاهده پروژه ◈</a>
+          </div>
+          <div class="pc-badge">AI</div>
+        </div>
+        <div class="pc-body">
+          <h3 class="pc-title">محتواساز هوشمند</h3>
+          <p class="pc-desc">ابزار تولید محتوای خودکار با هوش مصنوعی. ساخت متن، ایده‌پردازی و تولید محتوای سئو‌شده در چند ثانیه.</p>
+          <div class="pc-techs">
+            <span class="tech">Python</span>
+            <span class="tech">Flask</span>
+            <span class="tech">AI API</span>
+            <span class="tech">SQLite</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2: Resume Website -->
+      <div class="project-card reveal" style="--delay:.1s">
+        <div class="pc-image pc-img2">
+          <svg width="100%" height="190" viewBox="0 0 400 190" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+            <defs>
+              <radialGradient id="g2" cx="30%" cy="40%" r="70%">
+                <stop offset="0%" stop-color="#bf00ff" stop-opacity=".18"/>
+                <stop offset="100%" stop-color="#100a30" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="190" fill="url(#g2)"/>
+            <!-- Browser mockup -->
+            <rect x="60" y="28" width="280" height="135" rx="8" fill="rgba(0,5,20,.7)" stroke="#bf00ff" stroke-width="1" stroke-opacity=".4"/>
+            <rect x="60" y="28" width="280" height="22" rx="8" fill="rgba(191,0,255,.12)"/>
+            <circle cx="78" cy="39" r="4" fill="#ff5f56" opacity=".8"/>
+            <circle cx="92" cy="39" r="4" fill="#ffbd2e" opacity=".8"/>
+            <circle cx="106" cy="39" r="4" fill="#27c93f" opacity=".8"/>
+            <!-- Code lines -->
+            <rect x="78" y="62" width="90" height="4" rx="2" fill="#bf00ff" opacity=".5"/>
+            <rect x="78" y="74" width="140" height="3" rx="2" fill="#00d4ff" opacity=".3"/>
+            <rect x="78" y="83" width="110" height="3" rx="2" fill="#00d4ff" opacity=".2"/>
+            <rect x="78" y="96" width="60" height="3" rx="2" fill="#00ffea" opacity=".3"/>
+            <rect x="78" y="108" width="120" height="3" rx="2" fill="#00d4ff" opacity=".2"/>
+            <rect x="78" y="120" width="80" height="3" rx="2" fill="#bf00ff" opacity=".25"/>
+            <rect x="78" y="132" width="100" height="3" rx="2" fill="#00d4ff" opacity=".2"/>
+            <!-- Neon glow accent -->
+            <rect x="220" y="62" width="100" height="100" rx="6" fill="rgba(191,0,255,.08)" stroke="#bf00ff" stroke-width=".5" stroke-opacity=".3"/>
+            <text x="270" y="117" text-anchor="middle" font-size="26" opacity=".35">💻</text>
+          </svg>
+          <div class="pc-overlay">
+            <a href="#" class="pc-btn">مشاهده پروژه ◈</a>
+          </div>
+          <div class="pc-badge">Web</div>
+        </div>
+        <div class="pc-body">
+          <h3 class="pc-title">سایت رزومه شخصی</h3>
+          <p class="pc-desc">طراحی و توسعه وب‌سایت رزومه حرفه‌ای با تم Cyberpunk Neon، انیمیشن‌های پیشرفته و طراحی کاملاً ریسپانسیو.</p>
+          <div class="pc-techs">
+            <span class="tech">HTML5</span>
+            <span class="tech">CSS3</span>
+            <span class="tech">JavaScript</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3: Flask Projects -->
+      <div class="project-card reveal" style="--delay:.15s">
+        <div class="pc-image pc-img3">
+          <svg width="100%" height="190" viewBox="0 0 400 190" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+            <defs>
+              <radialGradient id="g3" cx="70%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#00d4ff" stop-opacity=".15"/>
+                <stop offset="100%" stop-color="#001528" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="190" fill="url(#g3)"/>
+            <!-- Server / API diagram -->
+            <!-- Server box -->
+            <rect x="155" y="20" width="90" height="50" rx="6" fill="rgba(0,212,255,.1)" stroke="#00d4ff" stroke-width="1" stroke-opacity=".5"/>
+            <text x="200" y="42" text-anchor="middle" font-size="11" fill="#00d4ff" opacity=".8" font-family="monospace">SERVER</text>
+            <text x="200" y="57" text-anchor="middle" font-size="10" fill="#00ffea" opacity=".6" font-family="monospace">Flask</text>
+            <!-- DB box -->
+            <rect x="270" y="130" width="80" height="40" rx="6" fill="rgba(0,212,255,.08)" stroke="#00ffea" stroke-width=".8" stroke-opacity=".4"/>
+            <text x="310" y="155" text-anchor="middle" font-size="10" fill="#00ffea" opacity=".7" font-family="monospace">SQLite</text>
+            <!-- Client boxes -->
+            <rect x="50"  y="130" width="72" height="40" rx="6" fill="rgba(191,0,255,.08)" stroke="#bf00ff" stroke-width=".8" stroke-opacity=".4"/>
+            <text x="86"  y="155" text-anchor="middle" font-size="10" fill="#bf00ff" opacity=".7" font-family="monospace">Client</text>
+            <rect x="164" y="130" width="72" height="40" rx="6" fill="rgba(191,0,255,.08)" stroke="#bf00ff" stroke-width=".8" stroke-opacity=".4"/>
+            <text x="200" y="155" text-anchor="middle" font-size="10" fill="#bf00ff" opacity=".7" font-family="monospace">API</text>
+            <!-- Connecting lines -->
+            <line x1="200" y1="70"  x2="200" y2="130" stroke="#00d4ff" stroke-width="1" stroke-opacity=".35" stroke-dasharray="4,3"/>
+            <line x1="200" y1="70"  x2="86"  y2="130" stroke="#bf00ff" stroke-width="1" stroke-opacity=".3"  stroke-dasharray="4,3"/>
+            <line x1="200" y1="70"  x2="310" y2="130" stroke="#00ffea" stroke-width="1" stroke-opacity=".3"  stroke-dasharray="4,3"/>
+            <!-- REST labels -->
+            <text x="115" y="110" font-size="9" fill="#00d4ff" opacity=".5" font-family="monospace">GET/POST</text>
+            <text x="225" y="100" font-size="9" fill="#00ffea" opacity=".5" font-family="monospace">CRUD</text>
+          </svg>
+          <div class="pc-overlay">
+            <a href="#" class="pc-btn">مشاهده پروژه ◈</a>
+          </div>
+          <div class="pc-badge">Flask</div>
+        </div>
+        <div class="pc-body">
+          <h3 class="pc-title">پروژه‌های Flask</h3>
+          <p class="pc-desc">مجموعه اپلیکیشن‌های وب با Flask: سیستم احراز هویت، REST API، داشبورد مدیریتی و مدیریت کاربران.</p>
+          <div class="pc-techs">
+            <span class="tech">Flask</span>
+            <span class="tech">SQLite</span>
+            <span class="tech">REST API</span>
+            <span class="tech">Auth</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 4: Graphic Design -->
+      <div class="project-card reveal" style="--delay:.2s">
+        <div class="pc-image pc-img4">
+          <svg width="100%" height="190" viewBox="0 0 400 190" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+            <defs>
+              <radialGradient id="g4" cx="50%" cy="50%" r="65%">
+                <stop offset="0%" stop-color="#bf00ff" stop-opacity=".2"/>
+                <stop offset="100%" stop-color="#1a0020" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="g4b" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00d4ff"/>
+                <stop offset="100%" stop-color="#bf00ff"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="190" fill="url(#g4)"/>
+            <!-- Geometric design art -->
+            <polygon points="200,30 235,85 165,85" fill="none" stroke="url(#g4b)" stroke-width="1.5" stroke-opacity=".5"/>
+            <circle cx="200" cy="95" r="55" fill="none" stroke="#bf00ff" stroke-width=".8" stroke-opacity=".25"/>
+            <circle cx="200" cy="95" r="38" fill="none" stroke="#00d4ff" stroke-width=".8" stroke-opacity=".2"/>
+            <!-- Color swatches -->
+            <rect x="70"  y="130" width="28" height="28" rx="4" fill="#00d4ff" opacity=".7"/>
+            <rect x="106" y="130" width="28" height="28" rx="4" fill="#bf00ff" opacity=".7"/>
+            <rect x="142" y="130" width="28" height="28" rx="4" fill="#00ffea" opacity=".7"/>
+            <rect x="178" y="130" width="28" height="28" rx="4" fill="#0a0f24" stroke="#00d4ff" stroke-width="1" opacity=".9"/>
+            <rect x="214" y="130" width="28" height="28" rx="4" fill="#ffffff" opacity=".15"/>
+            <!-- Pen/design icon -->
+            <text x="200" y="103" text-anchor="middle" font-size="22" opacity=".5">✏️</text>
+            <!-- Logo "AK" hint -->
+            <text x="200" y="75" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="url(#g4b)" opacity=".4">AK</text>
+            <!-- Stars -->
+            <circle cx="85"  cy="45" r="1.5" fill="#bf00ff" opacity=".6"/>
+            <circle cx="310" cy="60" r="2"   fill="#00d4ff" opacity=".5"/>
+            <circle cx="340" cy="40" r="1.5" fill="#00ffea" opacity=".4"/>
+            <circle cx="60"  cy="90" r="1.5" fill="#bf00ff" opacity=".4"/>
+          </svg>
+          <div class="pc-overlay">
+            <a href="#" class="pc-btn">مشاهده پروژه ◈</a>
+          </div>
+          <div class="pc-badge">Design</div>
+        </div>
+        <div class="pc-body">
+          <h3 class="pc-title">پروژه‌های طراحی گرافیک</h3>
+          <p class="pc-desc">طراحی هویت بصری، لوگو، بنر، پوستر و UI برای کسب‌وکارها با رویکرد مدرن و خلاقانه.</p>
+          <div class="pc-techs">
+            <span class="tech">Photoshop</span>
+            <span class="tech">Illustrator</span>
+            <span class="tech">UI/UX</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!-- ║            SERVICES                  ║ -->
+<!-- ╚══════════════════════════════════════╝ -->
+<section id="services" class="section services">
+  <div class="container">
+
+    <div class="section-label reveal">// services.list</div>
+    <h2 class="section-title reveal">خدمات <span class="neon-purple">ارائه‌شده</span></h2>
+
+    <div class="services-grid">
+
+      <div class="srv-card reveal" style="--delay:.04s">
+        <div class="srv-icon">⚙️</div>
+        <h3 class="srv-title">توسعه بک‌اند با Python و Flask</h3>
+        <p class="srv-desc">توسعه سرویس‌های پایدار، مقیاس‌پذیر و بهینه با Python و Flask برای هر نوع پروژه.</p>
+        <div class="srv-line"></div>
+      </div>
+
+      <div class="srv-card reveal" style="--delay:.09s">
+        <div class="srv-icon">🌐</div>
+        <h3 class="srv-title">ساخت وب اپلیکیشن</h3>
+        <p class="srv-desc">طراحی و توسعه وب‌اپلیکیشن‌های کامل با معماری صحیح، عملکرد بالا و امنیت مناسب.</p>
+        <div class="srv-line"></div>
+      </div>
+
+      <div class="srv-card reveal" style="--delay:.14s">
+        <div class="srv-icon">🎨</div>
+        <h3 class="srv-title">طراحی رابط کاربری</h3>
+        <p class="srv-desc">طراحی UI/UX مدرن، جذاب و کاربرپسند با تمرکز بر تجربه کاربری بهینه و بصری زیبا.</p>
+        <div class="srv-line"></div>
+      </div>
+
+      <div class="srv-card reveal" style="--delay:.19s">
+        <div class="srv-icon">✏️</div>
+        <h3 class="srv-title">طراحی گرافیکی</h3>
+        <p class="srv-desc">طراحی هویت بصری، لوگو، بنر، پوستر و مواد بازاریابی با کیفیت حرفه‌ای و اثرگذار.</p>
+        <div class="srv-line"></div>
+      </div>
+
+      <div class="srv-card reveal" style="--delay:.24s">
+        <div class="srv-icon">🤖</div>
+        <h3 class="srv-title">ساخت ابزارهای هوش مصنوعی</h3>
+        <p class="srv-desc">ساخت ابزارها و اپلیکیشن‌های هوشمند مبتنی بر AI برای خودکارسازی فرآیندهای کسب‌وکار.</p>
+        <div class="srv-line"></div>
+      </div>
+
+      <div class="srv-card reveal" style="--delay:.29s">
+        <div class="srv-icon">💡</div>
+        <h3 class="srv-title">مشاوره فنی</h3>
+        <p class="srv-desc">مشاوره تخصصی در انتخاب فناوری مناسب، معماری پروژه و بهترین روش‌های توسعه نرم‌افزار.</p>
+        <div class="srv-line"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!-- ║             CONTACT                  ║ -->
+<!-- ╚══════════════════════════════════════╝ -->
+<section id="contact" class="section contact">
+  <div class="container">
+
+    <div class="section-label reveal">// contact.send()</div>
+    <h2 class="section-title reveal">تماس با <span class="neon-text">من</span></h2>
+
+    <div class="contact-grid">
+
+      <!-- Info -->
+      <div class="contact-info">
+        <p class="contact-intro reveal">
+          آماده همکاری هستم! اگر پروژه‌ای دارید یا می‌خواهید همکاری کنیم، یک پیام بفرستید تا در اولین فرصت پاسخ دهم.
+        </p>
+
+        <div class="contact-links">
+
+          <a href="mailto:ali@example.com" class="clink reveal" style="--delay:.06s">
+            <span class="clink-icon">✉️</span>
+            <div class="clink-text">
+              <span class="clink-label">EMAIL</span>
+              <span class="clink-val">ali@example.com</span>
+            </div>
+          </a>
+
+          <a href="https://github.com/alikhosravi" target="_blank" rel="noopener" class="clink reveal" style="--delay:.11s">
+            <span class="clink-icon">🐙</span>
+            <div class="clink-text">
+              <span class="clink-label">GITHUB</span>
+              <span class="clink-val">github.com/alikhosravi</span>
+            </div>
+          </a>
+
+          <a href="https://t.me/alikhosravi" target="_blank" rel="noopener" class="clink reveal" style="--delay:.16s">
+            <span class="clink-icon">✈️</span>
+            <div class="clink-text">
+              <span class="clink-label">TELEGRAM</span>
+              <span class="clink-val">@alikhosravi</span>
+            </div>
+          </a>
+
+          <a href="https://instagram.com/alikhosravi" target="_blank" rel="noopener" class="clink reveal" style="--delay:.21s">
+            <span class="clink-icon">📷</span>
+            <div class="clink-text">
+              <span class="clink-label">INSTAGRAM</span>
+              <span class="clink-val">@alikhosravi</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="contact-form-wrap reveal" style="--delay:.1s">
+        <div class="cf-header">
+          <span class="cd cd1"></span>
+          <span class="cd cd2"></span>
+          <span class="cd cd3"></span>
+          <span>contact_form.py</span>
+        </div>
+        <div class="contact-form" id="contactForm">
+
+          <div class="field-group">
+            <label class="field-label" for="fname">نام شما</label>
+            <input type="text" class="field-input" id="fname" placeholder="مثال: محمد رضایی" autocomplete="name" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="femail">آدرس ایمیل</label>
+            <input type="email" class="field-input" id="femail" placeholder="example@gmail.com" autocomplete="email" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="fsubject">موضوع</label>
+            <input type="text" class="field-input" id="fsubject" placeholder="پیشنهاد همکاری / سؤال فنی..." />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="fmessage">پیام</label>
+            <textarea class="field-input field-textarea" id="fmessage" placeholder="پیام خود را بنویسید..."></textarea>
+          </div>
+
+          <button class="btn btn-primary w100" id="sendBtn" onclick="sendForm()">
+            <span class="btn-icon">◈</span> ارسال پیام
+          </button>
+
+          <div class="form-success" id="formSuccess">
+            ✅ پیام شما با موفقیت ارسال شد! به زودی پاسخ می‌دهم.
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!-- ║              FOOTER                  ║ -->
+<!-- ╚══════════════════════════════════════╝ -->
+<footer class="footer">
+  <div class="footer-glow"></div>
+  <div class="footer-inner">
+
+    <div class="footer-logo">
+      <span class="logo-a">A</span><span class="logo-k">K</span>
+    </div>
+
+    <p class="footer-text">
+      طراحی و توسعه با ❤️ توسط <span class="neon-text">علی خسروی</span>
+    </p>
+
+    <div class="footer-socials">
+      <a href="https://github.com/alikhosravi"    target="_blank" rel="noopener" class="fs" title="GitHub">🐙</a>
+      <a href="https://t.me/alikhosravi"          target="_blank" rel="noopener" class="fs" title="Telegram">✈️</a>
+      <a href="https://instagram.com/alikhosravi" target="_blank" rel="noopener" class="fs" title="Instagram">📷</a>
+      <a href="mailto:ali@example.com"            class="fs" title="Email">✉️</a>
+    </div>
+
+    <p class="footer-copy">© 2024 Ali Khosravi. All rights reserved. | Built with HTML5 · CSS3 · JavaScript</p>
+
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
